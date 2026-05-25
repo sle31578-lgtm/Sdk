@@ -17,12 +17,6 @@ const PATCHED_SDK = path.join(FLUTTER_SDK, 'bin/cache/artifacts/engine/common/fl
 let frontendServerProcess = null;
 let currentWsClient = null;
 
-// [حل جذري] حقن الـ Headers لتخطي صفحة التحقق وطلب الـ IP لـ localtunnel تلقائياً
-app.use((req, res, next) => {
-    res.setHeader('Bypass-Tunnel-Reminder', 'true');
-    next();
-});
-
 app.get('/', (req, res) => {
     res.send(`
         <!DOCTYPE html>
